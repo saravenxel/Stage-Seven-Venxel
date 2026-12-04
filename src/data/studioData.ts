@@ -4,8 +4,21 @@ import kansoBrandingImg from '../assets/images/project_kanso_branding_1796334704
 import kineticMotionImg from '../assets/images/project_kinetic_motion_1796334705648.jpg';
 import monolithDigitalImg from '../assets/images/project_monolith_digital_1796334705157.jpg';
 import verreEditorialImg from '../assets/images/project_verre_editorial_1796334704327.jpg';
+import teamCamilleImg from '../assets/images/team_camille_motion_1796399424670.jpg';
+import teamElenaImg from '../assets/images/team_elena_director_1796399424456.jpg';
+import teamLukasImg from '../assets/images/team_lukas_design_1796399425587.jpg';
+import teamMateoImg from '../assets/images/team_mateo_tech_1796399426379.jpg';
 
-export type RoutePath = '/' | '/about' | '/projects' | '/contact' | '/studio';
+export type RoutePath =
+  | '/'
+  | '/about'
+  | '/projects'
+  | '/contact'
+  | '/studio'
+  | '/privacy'
+  | '/cookies'
+  | '/legal'
+  | '/terms';
 
 export type ProjectCategory = 'BRANDING' | 'DIGITAL' | 'EDITORIAL' | 'MOTION';
 
@@ -274,6 +287,65 @@ export const STUDIO_SPECS = [
     label: 'LOGISTICS',
     value: 'FREIGHT ACCESS',
     detail: 'Dedicated ground-level loading bay, 4,000 lb freight elevator, private green room, and styling suite.',
+  },
+];
+
+export interface TeamMember {
+  id: string;
+  index: string;
+  name: string;
+  role: string;
+  location: string;
+  bio: string;
+  specialties: string[];
+  image: string;
+  imageAlt: string;
+}
+
+export const TEAM_MEMBERS: TeamMember[] = [
+  {
+    id: 'elena-vance',
+    index: '01',
+    name: 'Elena Vance',
+    role: 'Founding Partner & Creative Director',
+    location: 'ZURICH · NEW YORK',
+    bio: 'Leads overall creative vision, brand positioning, and editorial monographs. Previously directed identity commissions for cultural institutions across Zurich, Basel, and New York.',
+    specialties: ['Creative Direction', 'Brand Architecture', 'Editorial Strategy'],
+    image: teamElenaImg,
+    imageAlt: 'Portrait of Elena Vance, Founding Partner and Creative Director at Stage Seven',
+  },
+  {
+    id: 'lukas-meier',
+    index: '02',
+    name: 'Lukas Meier',
+    role: 'Partner & Design Director',
+    location: 'ZURICH',
+    bio: 'Specializes in Swiss typographic systems, architectural print publications, and tactile packaging engineered with mathematical clarity and enduring restraint.',
+    specialties: ['Visual Identity', 'Typography Systems', 'Print Production'],
+    image: teamLukasImg,
+    imageAlt: 'Portrait of Lukas Meier, Partner and Design Director at Stage Seven',
+  },
+  {
+    id: 'camille-lin',
+    index: '03',
+    name: 'Camille Lin',
+    role: 'Head of Art Direction & Motion',
+    location: 'NEW YORK',
+    bio: 'Directs seasonal campaigns, spatial photography, and 35mm optical motion pieces—uniting architectural daylight, set curation, and measured choreographic pacing.',
+    specialties: ['Art Direction', 'Motion & Film', 'Set & Spatial Direction'],
+    image: teamCamilleImg,
+    imageAlt: 'Portrait of Camille Lin, Head of Art Direction and Motion at Stage Seven',
+  },
+  {
+    id: 'mateo-kalu',
+    index: '04',
+    name: 'Mateo Kalu',
+    role: 'Technical Director & Digital Architect',
+    location: 'ZURICH · NEW YORK',
+    bio: 'Architects flagship web platforms, interactive design systems, and high-performance digital archives where tactile micro-interactions meet engineering rigor.',
+    specialties: ['Digital Platforms', 'Design Engineering', 'Interactive Systems'],
+    image: teamMateoImg,
+    imageAlt: 'Portrait of Mateo Kalu, Technical Director and Digital Architect at Stage Seven',
   },
 ];
 

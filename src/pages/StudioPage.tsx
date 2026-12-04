@@ -169,6 +169,20 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                     {waitlistError}
                   </p>
                 ) : null}
+                <p className="text-[13px] leading-[1.5] text-[#737373]">
+                  Used solely to notify you at studio launch. See our{' '}
+                  <a
+                    href="#/privacy"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/privacy');
+                    }}
+                    className="text-black underline underline-offset-4 hover:opacity-65 transition-editorial"
+                  >
+                    Privacy Policy
+                  </a>
+                  .
+                </p>
               </form>
             )}
           </div>

@@ -7,6 +7,7 @@ import {
   RoutePath,
   STUDIO_IMAGES,
   STUDIO_PRINCIPLES,
+  TEAM_MEMBERS,
 } from '../data/studioData';
 
 interface AboutPageProps {
@@ -219,27 +220,87 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
             <div>
               <a
-                href="/projects"
+                href="#/projects"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/projects');
                 }}
-                className="editorial-underline-link text-[17px] font-medium text-black whitespace-nowrap shrink-0"
+                className="editorial-underline-link text-[17px] font-medium text-black shrink-0"
               >
                 <span>Explore Our Work</span>
-                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} />
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 4. CLIENT LIST & RECOGNITION */}
+      {/* 4. TEAM PROFILES (04 PARTNERS) */}
+      <section id="studio-team" className="scroll-mt-24 py-24 md:py-36 px-6 md:px-12 border-b border-hairline">
+        <div className="max-w-[1440px] mx-auto">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-12 mb-14 border-b border-hairline">
+            <div>
+              <p className="font-editorial-mono text-[#737373] mb-4">03 — LEADERSHIP</p>
+              <TextReveal
+                as="h2"
+                mode="words"
+                text="The People"
+                className="font-editorial-display text-[clamp(2.25rem,4.5vw,4rem)] text-black"
+              />
+            </div>
+            <p className="font-editorial-mono text-[12px] sm:text-[14px] text-[#737373]">
+              04 SENIOR PARTNERS · ZURICH &amp; NEW YORK
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16 md:gap-y-20">
+            {TEAM_MEMBERS.map((member) => (
+              <article key={member.id} className="group flex flex-col">
+                <div
+                  data-cursor="expand"
+                  className="relative aspect-[3/4] sm:aspect-[4/4] w-full overflow-hidden rounded-[8px] bg-[#F5F5F5]"
+                >
+                  <img
+                    src={member.image}
+                    alt={member.imageAlt}
+                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    className="editorial-media-img h-full w-full object-cover object-top"
+                  />
+                </div>
+
+                <div className="mt-6 pt-5 border-t border-hairline flex flex-col gap-3">
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <span className="font-editorial-mono text-[12px] sm:text-[13px] text-[#737373]">
+                      {member.index} · {member.location}
+                    </span>
+                    <span className="font-editorial-mono text-[12px] sm:text-[13px] text-black">
+                      {member.role}
+                    </span>
+                  </div>
+
+                  <h3 className="text-[26px] sm:text-[30px] font-bold tracking-[-0.04em] leading-tight text-black">
+                    {member.name}
+                  </h3>
+
+                  <p className="text-[16px] leading-[1.6] text-[#525252]">{member.bio}</p>
+
+                  <p className="pt-2 font-editorial-mono text-[12px] text-[#737373]">
+                    {member.specialties.join(' · ')}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 5. CLIENT LIST & RECOGNITION */}
       <section className="py-24 md:py-36 px-6 md:px-12">
         <div className="max-w-[1440px] mx-auto">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
             <div>
-              <p className="font-editorial-mono text-[#737373] mb-4">03 — INDEX</p>
+              <p className="font-editorial-mono text-[#737373] mb-4">04 — INDEX</p>
               <TextReveal
                 as="h2"
                 mode="words"

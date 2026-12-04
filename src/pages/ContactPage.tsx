@@ -1,17 +1,18 @@
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
 import { FormEvent, useEffect, useState } from 'react';
 import { TextReveal } from '../components/TextReveal';
-import { SOCIAL_LINKS } from '../data/studioData';
+import { RoutePath, SOCIAL_LINKS } from '../data/studioData';
 
 interface ContactPageProps {
   initialTopic?: string;
+  onNavigate: (path: RoutePath) => void;
 }
 
 const PROJECT_TYPES = ['BRANDING', 'DIGITAL', 'EDITORIAL', 'MOTION', 'STUDIO RENTAL'] as const;
 const BUDGET_RANGES = ['$25K – $50K', '$50K – $100K', '$100K – $200K', '$200K+'] as const;
 const STUDIO_EMAIL = 'studio@stageseven.com';
 
-export function ContactPage({ initialTopic }: ContactPageProps) {
+export function ContactPage({ initialTopic, onNavigate }: ContactPageProps) {
   const [copied, setCopied] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -22,6 +23,7 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
   );
   const [selectedBudget, setSelectedBudget] = useState<string>(BUDGET_RANGES[1]);
   const [message, setMessage] = useState('');
+  const [marketingOptIn, setMarketingOptIn] = useState(false);
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -70,6 +72,7 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
     setName('');
     setEmail('');
     setMessage('');
+    setMarketingOptIn(false);
     setSubmitted(false);
   };
 
@@ -307,6 +310,39 @@ export function ContactPage({ initialTopic }: ContactPageProps) {
                     placeholder="Tell us about your scope, timeline, and ambitions..."
                     className="w-full resize-none bg-transparent border-0 border-b border-hairline py-3.5 text-[18px] text-black placeholder:text-[#737373]/50 focus:border-black focus:outline-none transition-editorial"
                   />
+                </div>
+
+                {/* Optional explicit consent checkbox (unchecked by default for newsletter / Meta Custom Audiences) + Privacy notice */}
+                <div className="space-y-5 pt-2 border-t border-hairline">
+                  <label className="flex items-start gap-3.5 text-[14px] leading-[1.55] text-[#525252] cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={marketingOptIn}
+                      onChange={(e) => setMarketingOptIn(e.target.checked)}
+                      className="mt-1 h-4 w-4 shrink-0 accent-black border border-black rounded-none"
+                    />
+                    <span>
+                      Optional: I consent to receive studio dispatches, event invitations, and
+                      tailored updates (including Meta Custom Audiences). You may withdraw consent
+                      at any time.
+                    </span>
+                  </label>
+
+                  <p className="text-[13px] leading-[1.6] text-[#737373]">
+                    By submitting this inquiry, your details are processed solely to respond to your
+                    request in accordance with our{' '}
+                    <a
+                      href="#/privacy"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('/privacy');
+                      }}
+                      className="text-black underline underline-offset-4 hover:opacity-65 transition-editorial"
+                    >
+                      Privacy Policy
+                    </a>{' '}
+                    (Swiss nLPD).
+                  </p>
                 </div>
 
                 {error ? (

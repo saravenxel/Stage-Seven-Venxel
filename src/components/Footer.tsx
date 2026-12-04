@@ -3,9 +3,10 @@ import { RoutePath, SOCIAL_LINKS } from '../data/studioData';
 
 interface FooterProps {
   onNavigate: (path: RoutePath) => void;
+  onOpenCookiePreferences: () => void;
 }
 
-export function Footer({ onNavigate }: FooterProps) {
+export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
   return (
     <footer className="bg-[#0A0A0A] text-white border-t border-white/10">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 pt-20 md:pt-28 pb-16">
@@ -104,24 +105,72 @@ export function Footer({ onNavigate }: FooterProps) {
 
       {/* Bottom Bar */}
       <div className="border-t border-white/10">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[14px] text-white/55">
+        <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between text-[13px] sm:text-[14px] text-white/55">
           <p className="tabular-nums">© 2026 Stage Seven. All rights reserved.</p>
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <nav
+            aria-label="Legal and policy links"
+            className="flex flex-wrap items-center gap-x-4 gap-y-2"
+          >
             <a
-              href="/studio"
+              href="#/privacy"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigate('/studio');
+                onNavigate('/privacy');
               }}
               className="hover:text-white transition-editorial"
             >
-              Rental Studio — Coming Soon
+              Privacy Policy
             </a>
-            <span aria-hidden="true" className="text-white/25 hidden sm:inline">
+            <span aria-hidden="true" className="text-white/25">
               /
             </span>
-            <p>Design &amp; Direction by Stage Seven</p>
-          </div>
+            <a
+              href="#/cookies"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/cookies');
+              }}
+              className="hover:text-white transition-editorial"
+            >
+              Cookie Policy
+            </a>
+            <span aria-hidden="true" className="text-white/25">
+              /
+            </span>
+            <a
+              href="#/legal"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/legal');
+              }}
+              className="hover:text-white transition-editorial"
+            >
+              Impressum
+            </a>
+            <span aria-hidden="true" className="text-white/25">
+              /
+            </span>
+            <a
+              href="#/terms"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/terms');
+              }}
+              className="hover:text-white transition-editorial"
+            >
+              Terms
+            </a>
+            <span aria-hidden="true" className="text-white/25">
+              /
+            </span>
+            <button
+              type="button"
+              onClick={onOpenCookiePreferences}
+              className="hover:text-white transition-editorial underline underline-offset-4"
+            >
+              Cookie Settings
+            </button>
+          </nav>
         </div>
       </div>
     </footer>

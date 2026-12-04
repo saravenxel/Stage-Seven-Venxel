@@ -3,7 +3,7 @@ import { AmbientHeroBackdrop } from '../components/AmbientHeroBackdrop';
 import { ProjectCard } from '../components/ProjectCard';
 import { ProjectVisual } from '../components/ProjectVisual';
 import { TextReveal } from '../components/TextReveal';
-import { MARQUEE_PROJECTS, PROJECTS, ProjectItem, RoutePath } from '../data/studioData';
+import { MARQUEE_PROJECTS, PROJECTS, ProjectItem, RoutePath, TEAM_MEMBERS } from '../data/studioData';
 
 interface HomePageProps {
   onNavigate: (path: RoutePath) => void;
@@ -169,18 +169,82 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                   authority across physical print and digital space.
                 </p>
                 <a
-                  href="/about"
+                  href="#/about"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/about');
                   }}
-                  className="editorial-underline-link text-[16px] font-medium text-black whitespace-nowrap shrink-0"
+                  className="editorial-underline-link text-[16px] font-medium text-black shrink-0"
                 >
                   <span>Read About Our Ethos</span>
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                  <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} />
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* Studio Team Portraits Strip (Grayscale -> Full Color + Name & Role on Hover) */}
+        <div className="max-w-[1440px] mx-auto mt-20 md:mt-28 pt-14 border-t border-hairline">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="font-editorial-mono text-[12px] sm:text-[14px] text-[#737373] mb-3">
+                THE COLLECTIVE — 04 PARTNERS
+              </p>
+              <h3 className="font-editorial-display text-[clamp(1.75rem,3.2vw,2.75rem)] text-black">
+                People Behind Stage Seven
+              </h3>
+            </div>
+            <a
+              href="#/about"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/about');
+              }}
+              className="editorial-underline-link font-editorial-mono text-[12px] sm:text-[14px] text-black w-fit"
+            >
+              <span>Meet the Team</span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" strokeWidth={1.5} />
+            </a>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
+            {TEAM_MEMBERS.map((member) => (
+              <button
+                key={member.id}
+                type="button"
+                data-cursor="expand"
+                onClick={() => onNavigate('/about')}
+                aria-label={`${member.name} — ${member.role}`}
+                className="group relative aspect-[3/4] w-full overflow-hidden rounded-[8px] bg-[#F5F5F5] text-left focus-visible:outline-black"
+              >
+                <img
+                  src={member.image}
+                  alt={member.imageAlt}
+                  referrerPolicy="no-referrer"
+                  loading="lazy"
+                  className="editorial-media-img h-full w-full object-cover object-top"
+                />
+
+                {/* Hover scrim & Name / Role slide-up reveal */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent opacity-0 transition-editorial group-hover:opacity-100 group-focus-visible:opacity-100"
+                />
+
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 p-5 md:p-6 text-white opacity-0 translate-y-3 transition-editorial group-hover:opacity-100 group-hover:translate-y-0 group-focus-visible:opacity-100 group-focus-visible:translate-y-0">
+                  <p className="font-editorial-mono text-[11px] text-white/75 mb-1.5">
+                    {member.index} · {member.location}
+                  </p>
+                  <p className="text-[20px] font-bold tracking-[-0.03em] leading-tight text-white">
+                    {member.name}
+                  </p>
+                  <p className="mt-1 text-[14px] text-white/85 leading-snug">
+                    {member.role}
+                  </p>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </section>

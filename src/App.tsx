@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { CookieConsentBanner } from './components/CookieConsentBanner';
 import { DifferenceCursor } from './components/DifferenceCursor';
 import { Footer } from './components/Footer';
 import { NavigationHeader } from './components/NavigationHeader';
@@ -7,10 +8,21 @@ import { ProjectItem, RoutePath } from './data/studioData';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
+import { LegalPage } from './pages/LegalPages';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { StudioPage } from './pages/StudioPage';
 
-const VALID_ROUTES: RoutePath[] = ['/', '/about', '/projects', '/contact', '/studio'];
+const VALID_ROUTES: RoutePath[] = [
+  '/',
+  '/about',
+  '/projects',
+  '/contact',
+  '/studio',
+  '/privacy',
+  '/cookies',
+  '/legal',
+  '/terms',
+];
 
 function normalizePath(raw: string): RoutePath {
   const withoutHash = raw.replace(/^#/, '');
@@ -35,6 +47,10 @@ const PAGE_TITLES: Record<RoutePath, string> = {
   '/projects': 'Selected Works — Stage Seven',
   '/contact': 'Contact — Stage Seven',
   '/studio': 'The Studio (Coming Soon) — Stage Seven',
+  '/privacy': 'Privacy Policy — Stage Seven',
+  '/cookies': 'Cookie Policy — Stage Seven',
+  '/legal': 'Impressum — Stage Seven',
+  '/terms': 'Terms & Conditions — Stage Seven',
 };
 
 export default function App() {
@@ -42,6 +58,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [contactTopic, setContactTopic] = useState<string | undefined>(undefined);
+  const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
 
   useEffect(() => {
     document.title = PAGE_TITLES[currentPath];
@@ -77,6 +94,12 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
+  const isLegalRoute =
+    currentPath === '/privacy' ||
+    currentPath === '/cookies' ||
+    currentPath === '/legal' ||
+    currentPath === '/terms';
+
   return (
     <div className="min-h-screen flex flex-col bg-white text-black">
       <DifferenceCursor />
@@ -103,11 +126,33 @@ export default function App() {
             onSelectProject={setSelectedProject}
           />
         )}
-        {currentPath === '/contact' && <ContactPage initialTopic={contactTopic} />}
+        {currentPath === '/contact' && (
+          <ContactPage
+            initialTopic={contactTopic}
+            onNavigate={(path) => navigate(path)}
+          />
+        )}
         {currentPath === '/studio' && <StudioPage onNavigate={(path) => navigate(path)} />}
+        {isLegalRoute && (
+          <LegalPage
+            route={currentPath}
+            onNavigate={(path) => navigate(path)}
+            onOpenCookiePreferences={() => setCookiePrefsOpen(true)}
+          />
+        )}
       </main>
 
-      <Footer onNavigate={(path) => navigate(path)} />
+      <Footer
+        onNavigate={(path) => navigate(path)}
+        onOpenCookiePreferences={() => setCookiePrefsOpen(true)}
+      />
+
+      <CookieConsentBanner
+        preferencesOpen={cookiePrefsOpen}
+        onOpenPreferences={() => setCookiePrefsOpen(true)}
+        onClosePreferences={() => setCookiePrefsOpen(false)}
+        onNavigate={(path) => navigate(path)}
+      />
 
       <ProjectModal
         project={selectedProject}
