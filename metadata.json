@@ -1,0 +1,8 @@
+{
+  "name": "sd — Creative Direction & Editorial Design Studio",
+  "description": "An independent multidisciplinary creative studio crafting brand identities, digital platforms, editorial monographs, and spatial direction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

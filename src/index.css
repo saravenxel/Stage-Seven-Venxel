@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --color-obsidian: #0a0a0a;
+  --color-ink: #000000;
+  --color-muted: #525252;
+  --color-subtle: #737373;
+}
+
+@layer base {
+  :root {
+    --editorial-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --hairline-light: rgba(0, 0, 0, 0.1);
+    --hairline-dark: rgba(255, 255, 255, 0.1);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #000000;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+
+  *:focus-visible {
+    outline: 1px solid #000000;
+    outline-offset: 4px;
+  }
+}
+
+/* Hide default system cursor only on desktop fine-pointer environments */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Strict editorial typography utilities */
+.font-editorial-display {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+}
+
+.font-editorial-body {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+}
+
+.font-editorial-mono {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline borders strictly 1px */
+.border-hairline {
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.border-hairline-dark {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Editorial timing transitions (min 500ms, strict editorial easing) */
+.transition-editorial {
+  transition-property: color, background-color, border-color, opacity, transform, filter;
+  transition-duration: 500ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-media-img {
+  filter: grayscale(100%);
+  transform: scale(1);
+  transition:
+    filter 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, filter;
+}
+
+.group:hover .editorial-media-img,
+.editorial-media-trigger:hover .editorial-media-img {
+  filter: grayscale(0%);
+  transform: scale(1.05);
+}
+
+/* Editorial underlined CTA with smooth sliding rule */
+.editorial-underline-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 4px;
+  transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-underline-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: currentColor;
+  transform-origin: left center;
+  transform: scaleX(1);
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editorial-underline-link:hover::after {
+  transform-origin: right center;
+  transform: scaleX(0.35);
+}
+
+/* Infinite Project Marquee */
+@keyframes editorial-marquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: editorial-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Subtle architectural ambient cinema drift for Hero backdrop */
+@keyframes hero-ambient-pan {
+  0% {
+    transform: scale(1.06) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.13) translate3d(-1.5%, -1%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(0%, 0%, 0);
+  }
+}
+
+.hero-ambient-motion {
+  animation: hero-ambient-pan 26s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .hero-ambient-motion {
+    animation: none;
+  }
+
+  .editorial-media-img {
+    transition-duration: 0ms;
+  }
+}
