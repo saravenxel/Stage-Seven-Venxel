@@ -12,12 +12,21 @@ import { StudioPage } from './pages/StudioPage';
 
 const VALID_ROUTES: RoutePath[] = ['/', '/about', '/projects', '/contact', '/studio'];
 
-function normalizePath(pathname: string): RoutePath {
-  const cleaned = pathname.replace(/\/+$/, '') || '/';
+function normalizePath(raw: string): RoutePath {
+  const withoutHash = raw.replace(/^#/, '');
+  const cleaned = withoutHash.replace(/\/+$/, '') || '/';
   if (VALID_ROUTES.includes(cleaned as RoutePath)) {
     return cleaned as RoutePath;
   }
   return '/';
+}
+
+function getCurrentRoute(): RoutePath {
+  if (typeof window === 'undefined') return '/';
+  if (window.location.hash) {
+    return normalizePath(window.location.hash);
+  }
+  return normalizePath(window.location.pathname);
 }
 
 const PAGE_TITLES: Record<RoutePath, string> = {
@@ -29,9 +38,7 @@ const PAGE_TITLES: Record<RoutePath, string> = {
 };
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<RoutePath>(() =>
-    typeof window !== 'undefined' ? normalizePath(window.location.pathname) : '/',
-  );
+  const [currentPath, setCurrentPath] = useState<RoutePath>(getCurrentRoute);
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [contactTopic, setContactTopic] = useState<string | undefined>(undefined);
@@ -41,14 +48,18 @@ export default function App() {
   }, [currentPath]);
 
   useEffect(() => {
-    const handlePopState = () => {
-      setCurrentPath(normalizePath(window.location.pathname));
+    const syncRoute = () => {
+      setCurrentPath(getCurrentRoute());
       setMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
 
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('popstate', syncRoute);
+    return () => {
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('popstate', syncRoute);
+    };
   }, []);
 
   const navigate = useCallback((path: RoutePath, prefillTopic?: string) => {
@@ -58,8 +69,9 @@ export default function App() {
     setMenuOpen(false);
     setSelectedProject(null);
 
-    if (window.location.pathname !== path) {
-      window.history.pushState({}, '', path);
+    const targetHash = `#${path}`;
+    if (window.location.hash !== targetHash) {
+      window.location.hash = targetHash;
     }
     setCurrentPath(path);
     window.scrollTo({ top: 0, behavior: 'smooth' });

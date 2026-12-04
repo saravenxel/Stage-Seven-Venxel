@@ -1,3 +1,10 @@
+import aboutSpaceImg from '../assets/images/about_studio_space_1796334702476.jpg';
+import heroMonolithImg from '../assets/images/hero_studio_monolith_1796334702427.jpg';
+import kansoBrandingImg from '../assets/images/project_kanso_branding_1796334704409.jpg';
+import kineticMotionImg from '../assets/images/project_kinetic_motion_1796334705648.jpg';
+import monolithDigitalImg from '../assets/images/project_monolith_digital_1796334705157.jpg';
+import verreEditorialImg from '../assets/images/project_verre_editorial_1796334704327.jpg';
+
 export type RoutePath = '/' | '/about' | '/projects' | '/contact' | '/studio';
 
 export type ProjectCategory = 'BRANDING' | 'DIGITAL' | 'EDITORIAL' | 'MOTION';
@@ -21,12 +28,12 @@ export interface ProjectItem {
 }
 
 export const STUDIO_IMAGES = {
-  heroMonolith: '/src/assets/images/hero_studio_monolith_1796334702427.jpg',
-  aboutSpace: '/src/assets/images/about_studio_space_1796334702476.jpg',
-  kansoBranding: '/src/assets/images/project_kanso_branding_1796334704409.jpg',
-  verreEditorial: '/src/assets/images/project_verre_editorial_1796334704327.jpg',
-  monolithDigital: '/src/assets/images/project_monolith_digital_1796334705157.jpg',
-  kineticMotion: '/src/assets/images/project_kinetic_motion_1796334705648.jpg',
+  heroMonolith: heroMonolithImg,
+  aboutSpace: aboutSpaceImg,
+  kansoBranding: kansoBrandingImg,
+  verreEditorial: verreEditorialImg,
+  monolithDigital: monolithDigitalImg,
+  kineticMotion: kineticMotionImg,
 } as const;
 
 export const PROJECTS: ProjectItem[] = [
