@@ -34,6 +34,25 @@ export default defineConfig(() => {
             if (fs.existsSync(indexHtml)) {
               fs.copyFileSync(indexHtml, path.join(distDir, '404.html'));
             }
+
+            // Mirror the compiled static site into /docs so deploying from
+            // GitHub Pages (Branch: main, Folder: /docs) or uploading docs/
+            // works immediately without needing a CI build step.
+            const docsDir = path.resolve(__dirname, 'docs');
+            fs.rmSync(docsDir, {recursive: true, force: true});
+            fs.mkdirSync(docsDir, {recursive: true});
+            if (fs.existsSync(indexHtml)) {
+              fs.copyFileSync(indexHtml, path.join(docsDir, 'index.html'));
+              fs.copyFileSync(indexHtml, path.join(docsDir, '404.html'));
+            }
+            fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
+            const distBundleAssets = path.join(distDir, 'assets');
+            if (fs.existsSync(distBundleAssets)) {
+              fs.cpSync(distBundleAssets, path.join(docsDir, 'assets'), {
+                recursive: true,
+                force: true,
+              });
+            }
           }
         },
       },
