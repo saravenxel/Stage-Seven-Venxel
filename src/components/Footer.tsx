@@ -112,7 +112,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
             className="flex flex-wrap items-center gap-x-4 gap-y-2"
           >
             <a
-              href="#/privacy"
+              href="/privacy"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/privacy');
@@ -125,7 +125,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
               /
             </span>
             <a
-              href="#/cookies"
+              href="/cookies"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/cookies');
@@ -138,7 +138,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
               /
             </span>
             <a
-              href="#/legal"
+              href="/legal"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/legal');
@@ -151,7 +151,7 @@ export function Footer({ onNavigate, onOpenCookiePreferences }: FooterProps) {
               /
             </span>
             <a
-              href="#/terms"
+              href="/terms"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/terms');

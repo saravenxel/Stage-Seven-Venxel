@@ -169,7 +169,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
                   authority across physical print and digital space.
                 </p>
                 <a
-                  href="#/about"
+                  href="/about"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/about');
@@ -196,7 +196,7 @@ export function HomePage({ onNavigate, onSelectProject }: HomePageProps) {
               </h3>
             </div>
             <a
-              href="#/about"
+              href="/about"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('/about');

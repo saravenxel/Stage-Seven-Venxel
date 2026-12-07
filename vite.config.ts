@@ -27,13 +27,42 @@ export default defineConfig(() => {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
           // Ensure GitHub Pages serves built assets without Jekyll filtering
-          // and falls back to the SPA entry on unknown subpaths.
+          // and restores clean URLs (without #) when refreshing subroutes.
+          const spa404Html = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Stage Seven</title>
+    <script>
+      (function () {
+        var subRoutes = ['/about', '/projects', '/contact', '/studio', '/privacy', '/cookies', '/legal', '/terms'];
+        var pathname = window.location.pathname.replace(/\\/+$/, '') || '/';
+        var base = '/';
+        for (var i = 0; i < subRoutes.length; i++) {
+          if (pathname === subRoutes[i]) {
+            base = '/';
+            break;
+          }
+          if (pathname.slice(-subRoutes[i].length) === subRoutes[i]) {
+            base = pathname.slice(0, pathname.length - subRoutes[i].length) + '/';
+            break;
+          }
+        }
+        try {
+          window.sessionStorage.setItem('stage_seven_spa_redirect', pathname);
+        } catch (e) {}
+        window.location.replace(window.location.origin + base);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
+`;
+
           if (fs.existsSync(distDir)) {
             fs.writeFileSync(path.join(distDir, '.nojekyll'), '');
+            fs.writeFileSync(path.join(distDir, '404.html'), spa404Html);
             const indexHtml = path.join(distDir, 'index.html');
-            if (fs.existsSync(indexHtml)) {
-              fs.copyFileSync(indexHtml, path.join(distDir, '404.html'));
-            }
 
             // Mirror the compiled static site into /docs so deploying from
             // GitHub Pages (Branch: main, Folder: /docs) or uploading docs/
@@ -43,8 +72,8 @@ export default defineConfig(() => {
             fs.mkdirSync(docsDir, {recursive: true});
             if (fs.existsSync(indexHtml)) {
               fs.copyFileSync(indexHtml, path.join(docsDir, 'index.html'));
-              fs.copyFileSync(indexHtml, path.join(docsDir, '404.html'));
             }
+            fs.writeFileSync(path.join(docsDir, '404.html'), spa404Html);
             fs.writeFileSync(path.join(docsDir, '.nojekyll'), '');
             const distBundleAssets = path.join(distDir, 'assets');
             if (fs.existsSync(distBundleAssets)) {

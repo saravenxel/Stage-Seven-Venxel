@@ -274,7 +274,7 @@ export function LegalPage({
             return (
               <a
                 key={tab.path}
-                href={`#${tab.path}`}
+                href={tab.path}
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate(tab.path);
@@ -372,7 +372,7 @@ export function LegalPage({
       <section className="py-16 md:py-20 px-6 md:px-12">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-6">
           <a
-            href="#/"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/');
@@ -384,7 +384,7 @@ export function LegalPage({
           </a>
 
           <a
-            href="#/contact"
+            href="/contact"
             onClick={(e) => {
               e.preventDefault();
               onNavigate('/contact');

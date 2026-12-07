@@ -220,7 +220,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
 
             <div>
               <a
-                href="#/projects"
+                href="/projects"
                 onClick={(e) => {
                   e.preventDefault();
                   onNavigate('/projects');

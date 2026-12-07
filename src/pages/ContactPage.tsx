@@ -332,7 +332,7 @@ export function ContactPage({ initialTopic, onNavigate }: ContactPageProps) {
                     By submitting this inquiry, your details are processed solely to respond to your
                     request in accordance with our{' '}
                     <a
-                      href="#/privacy"
+                      href="/privacy"
                       onClick={(e) => {
                         e.preventDefault();
                         onNavigate('/privacy');

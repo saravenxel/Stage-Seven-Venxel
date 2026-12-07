@@ -12,8 +12,7 @@ import { LegalPage } from './pages/LegalPages';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { StudioPage } from './pages/StudioPage';
 
-const VALID_ROUTES: RoutePath[] = [
-  '/',
+const SUB_ROUTES: Exclude<RoutePath, '/'>[] = [
   '/about',
   '/projects',
   '/contact',
@@ -24,21 +23,69 @@ const VALID_ROUTES: RoutePath[] = [
   '/terms',
 ];
 
-function normalizePath(raw: string): RoutePath {
-  const withoutHash = raw.replace(/^#/, '');
-  const cleaned = withoutHash.replace(/\/+$/, '') || '/';
-  if (VALID_ROUTES.includes(cleaned as RoutePath)) {
-    return cleaned as RoutePath;
+const REDIRECT_STORAGE_KEY = 'stage_seven_spa_redirect';
+
+function parseLocation(pathname: string): { basePrefix: string; route: RoutePath } {
+  const cleaned = pathname.replace(/\/+$/, '') || '/';
+
+  if (cleaned === '/') {
+    return { basePrefix: '', route: '/' };
   }
-  return '/';
+
+  for (const subRoute of SUB_ROUTES) {
+    if (cleaned === subRoute) {
+      return { basePrefix: '', route: subRoute };
+    }
+    if (cleaned.endsWith(subRoute)) {
+      return {
+        basePrefix: cleaned.slice(0, cleaned.length - subRoute.length),
+        route: subRoute,
+      };
+    }
+  }
+
+  // Treat unknown single-segment prefix (e.g. /repo-name on GitHub Pages) as basePrefix for Home
+  return { basePrefix: cleaned, route: '/' };
 }
 
-function getCurrentRoute(): RoutePath {
-  if (typeof window === 'undefined') return '/';
-  if (window.location.hash) {
-    return normalizePath(window.location.hash);
+function buildCleanUrl(basePrefix: string, route: RoutePath): string {
+  if (route === '/') {
+    return basePrefix ? `${basePrefix}/` : '/';
   }
-  return normalizePath(window.location.pathname);
+  return `${basePrefix}${route}`;
+}
+
+function resolveInitialNavigation(): { basePrefix: string; route: RoutePath } {
+  if (typeof window === 'undefined') {
+    return { basePrefix: '', route: '/' };
+  }
+
+  // Restore clean URL after a static-host 404.html fallback redirect
+  try {
+    const pendingRedirect = window.sessionStorage.getItem(REDIRECT_STORAGE_KEY);
+    if (pendingRedirect) {
+      window.sessionStorage.removeItem(REDIRECT_STORAGE_KEY);
+      const parsed = parseLocation(pendingRedirect);
+      const cleanUrl = buildCleanUrl(parsed.basePrefix, parsed.route);
+      window.history.replaceState(null, '', cleanUrl);
+      return parsed;
+    }
+  } catch {
+    // Ignore storage access errors in restricted modes
+  }
+
+  const parsed = parseLocation(window.location.pathname);
+
+  // Clean up any legacy #/route links automatically without reloading
+  if (window.location.hash.startsWith('#/')) {
+    const hashRoute = window.location.hash.slice(1).replace(/\/+$/, '') || '/';
+    const matched = SUB_ROUTES.find((r) => r === hashRoute) ?? '/';
+    const cleanUrl = buildCleanUrl(parsed.basePrefix, matched);
+    window.history.replaceState(null, '', cleanUrl);
+    return { basePrefix: parsed.basePrefix, route: matched };
+  }
+
+  return parsed;
 }
 
 const PAGE_TITLES: Record<RoutePath, string> = {
@@ -54,7 +101,12 @@ const PAGE_TITLES: Record<RoutePath, string> = {
 };
 
 export default function App() {
-  const [currentPath, setCurrentPath] = useState<RoutePath>(getCurrentRoute);
+  const [navState, setNavState] = useState<{ basePrefix: string; route: RoutePath }>(
+    resolveInitialNavigation,
+  );
+  const currentPath = navState.route;
+  const basePrefix = navState.basePrefix;
+
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [contactTopic, setContactTopic] = useState<string | undefined>(undefined);
@@ -66,33 +118,38 @@ export default function App() {
 
   useEffect(() => {
     const syncRoute = () => {
-      setCurrentPath(getCurrentRoute());
+      setNavState((prev) => {
+        const parsed = parseLocation(window.location.pathname);
+        return {
+          basePrefix: parsed.basePrefix || prev.basePrefix,
+          route: parsed.route,
+        };
+      });
       setMenuOpen(false);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
 
-    window.addEventListener('hashchange', syncRoute);
     window.addEventListener('popstate', syncRoute);
-    return () => {
-      window.removeEventListener('hashchange', syncRoute);
-      window.removeEventListener('popstate', syncRoute);
-    };
+    return () => window.removeEventListener('popstate', syncRoute);
   }, []);
 
-  const navigate = useCallback((path: RoutePath, prefillTopic?: string) => {
-    if (prefillTopic) {
-      setContactTopic(prefillTopic);
-    }
-    setMenuOpen(false);
-    setSelectedProject(null);
+  const navigate = useCallback(
+    (path: RoutePath, prefillTopic?: string) => {
+      if (prefillTopic) {
+        setContactTopic(prefillTopic);
+      }
+      setMenuOpen(false);
+      setSelectedProject(null);
 
-    const targetHash = `#${path}`;
-    if (window.location.hash !== targetHash) {
-      window.location.hash = targetHash;
-    }
-    setCurrentPath(path);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+      const targetUrl = buildCleanUrl(basePrefix, path);
+      if (window.location.pathname !== targetUrl || window.location.hash) {
+        window.history.pushState({}, '', targetUrl);
+      }
+      setNavState({ basePrefix, route: path });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [basePrefix],
+  );
 
   const isLegalRoute =
     currentPath === '/privacy' ||

@@ -125,7 +125,7 @@ export function CookieConsentBanner({
                 We keep analytics and marketing scripts (including Meta Pixel) blocked by default
                 until you consent. Review our{' '}
                 <a
-                  href="#/privacy"
+                  href="/privacy"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/privacy');
@@ -136,7 +136,7 @@ export function CookieConsentBanner({
                 </a>{' '}
                 and{' '}
                 <a
-                  href="#/cookies"
+                  href="/cookies"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('/cookies');
@@ -299,7 +299,7 @@ export function CookieConsentBanner({
 
               <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] text-[#525252]">
                 <a
-                  href="#/privacy"
+                  href="/privacy"
                   onClick={(e) => {
                     e.preventDefault();
                     onClosePreferences();
@@ -310,7 +310,7 @@ export function CookieConsentBanner({
                   Read Privacy Policy
                 </a>
                 <a
-                  href="#/cookies"
+                  href="/cookies"
                   onClick={(e) => {
                     e.preventDefault();
                     onClosePreferences();
@@ -321,7 +321,7 @@ export function CookieConsentBanner({
                   Read Cookie Policy
                 </a>
                 <a
-                  href="#/legal"
+                  href="/legal"
                   onClick={(e) => {
                     e.preventDefault();
                     onClosePreferences();

@@ -172,7 +172,7 @@ export function StudioPage({ onNavigate }: StudioPageProps) {
                 <p className="text-[13px] leading-[1.5] text-[#737373]">
                   Used solely to notify you at studio launch. See our{' '}
                   <a
-                    href="#/privacy"
+                    href="/privacy"
                     onClick={(e) => {
                       e.preventDefault();
                       onNavigate('/privacy');
